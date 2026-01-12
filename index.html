@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GCT Departures v6</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="title">GCT Departures (v6)</div>
+      <div class="clock"><span id="timeLabel">00:00.0</span></div>
+      <div class="hint">Drag to scroll • Tap a train to select • Tap the map once to unlock audio (iOS Safari)</div>
+    </header>
+
+    <main>
+      <aside class="panel left">
+        <h2>Upcoming</h2>
+        <div id="trainList" class="list"></div>
+
+        <h2 class="mt">Departed</h2>
+        <div id="departedList" class="list"></div>
+
+        <div class="small mt">
+          <div><b>Controls:</b> CLOSE = start closing + beeps. BUZZ = depart when fully closed.</div>
+          <div><b>v6 changes:</b> no trains spawning on top of each other, clearer track labeling, better missed-train behavior, Harlem M8 rarity increased slightly.</div>
+          <div><b>Audio status:</b> <span id="audioStatus">locked</span></div>
+        </div>
+      </aside>
+
+      <section class="center">
+        <canvas id="world" width="1200" height="640"></canvas>
+        <div id="toast" class="toast hidden"></div>
+      </section>
+
+      <aside class="panel right">
+        <h2>Door panel</h2>
+        <div id="selectedNone" class="small">Tap a train (or a card) to control it.</div>
+
+        <div id="doorPanel" class="doorPanel hidden">
+          <div class="row"><span class="label">Train</span><span id="selName" class="value"></span></div>
+          <div class="row"><span class="label">Line</span><span id="selLine" class="value"></span></div>
+          <div class="row"><span class="label">Track</span><span id="selTrack" class="value"></span></div>
+          <div class="row"><span class="label">Sched</span><span id="selSched" class="value"></span></div>
+          <div class="row"><span class="label">Now</span><span id="selNow" class="value"></span></div>
+          <div class="row"><span class="label">Doors</span><span id="selDoor" class="value"></span></div>
+          <div class="row"><span class="label">Buzz</span><span id="selBuzz" class="value"></span></div>
+
+          <div class="buttons">
+            <button id="btnOpen">OPEN</button>
+            <button id="btnClose">CLOSE</button>
+            <button id="btnBuzz">BUZZ</button>
+          </div>
+
+          <div class="small">
+            <b>Doors:</b> passengers aim for the closest door. Some run late; some stop and wait.
+          </div>
+
+          <div class="soundcheck">
+            <div class="small"><b>Sound check:</b> (tap one — if it fails, you’ll see why)</div>
+            <div class="buttons">
+              <button class="snd" data-tt="M8">M8</button>
+              <button class="snd" data-tt="M7A">M7A</button>
+              <button class="snd" data-tt="M3A">M3A</button>
+              <button class="snd" data-tt="DIESEL">Diesel</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="small">
+      Tip: On GitHub Pages, filenames are case-sensitive. v6 includes both UPPERCASE and lowercase audio filenames.
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
